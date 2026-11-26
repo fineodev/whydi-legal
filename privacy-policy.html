@@ -83,14 +83,13 @@
 <body>
 <div class="wrap">
   <h1>Privacy Policy</h1>
-  <div class="updated">Whydi &middot; Last updated: September 28, 2026</div>
+  <div class="updated">Whydi · Last updated: November 26, 2026</div>
 
   <div class="callout">
-    <strong>Short version:</strong> Whydi has no accounts, no analytics, no ad SDKs, and no servers of
-    its own. It never sends your data to us, because there is nowhere to send it. Everything you create
-    &mdash; tasks, notes, excuses, annual events &mdash; lives in a local database on your device. If you
-    have Android's backup switched on, Android also keeps a copy of that database in <em>your own</em>
-    Google account so it can be restored on a new phone (see <a href="#backups">Backups</a>).
+    Short version: Whydi has no accounts, no analytics, no ad SDKs, and no servers. It never sends
+    your data to us or to anyone else. Everything you create — tasks, notes, annual events — stays
+    in a local database on your device. If Android's own backup is turned on, Android also keeps a
+    copy in your Google account.
   </div>
 
   <h2>What data Whydi stores</h2>
@@ -98,86 +97,39 @@
   <ul>
     <li>Tasks, task titles, descriptions, colors, and scheduling/recurrence settings</li>
     <li>Task completion history, including any excuse text you type when resolving a missed deadline</li>
-    <li>Statistics derived from that history, such as completion rates, streaks, and which weekday you miss most often</li>
+    <li>Statistics derived from that history, such as completion rates and streaks</li>
     <li>Annual events (birthdays, anniversaries, imported holidays) you add</li>
-    <li>App preferences (theme, language, week-start day, onboarding status)</li>
-    <li>A running count of tasks you've completed, and whether the one-time rating prompt has already been shown</li>
+    <li>App preferences (theme, week-start day, onboarding status)</li>
   </ul>
   <p>
     None of this is transmitted to us, to the app developer, or to any third party. There is no
-    account, login, or cloud sync of Whydi's own. The data lives on your device, in Android's backup
-    of it in your own Google account if you have that switched on, and in any calendar file you
-    choose to export yourself.
+    account, login, or cloud sync of our own. The data lives on your device, and in any backup you
+    personally create using the app's own calendar export feature.
   </p>
+  <p>
+    <strong>Android backup.</strong> Whydi allows Android's built-in backup (Auto Backup). If backup
+    is turned on for your phone, Android copies Whydi's database to your own Google account, so your
+    tasks come back when you set up a new phone. This is done by Android and Google under your
+    Google account, not by Whydi: we never receive or see that copy. You can turn it off in your
+    phone's Settings → System → Backup, and manage or delete backups in your Google account.
 
-  <h2>What Whydi does not do</h2>
+  <h2>What Whydi does <em>not</em> do</h2>
   <ul>
     <li>No account creation or login of any kind</li>
     <li>No analytics, crash reporting, or usage-tracking SDKs</li>
     <li>No advertising, ad networks, or ad identifiers</li>
     <li>No selling, sharing, or transmitting your data to third parties</li>
-    <li>No payments, subscriptions, or in-app purchases &mdash; Whydi never asks for card or billing details, so it holds no payment information about you</li>
-    <li>No network requests of its own &mdash; the app functions entirely offline. The only network activity connected to Whydi comes from two Android and Google Play system services described below (backup, and the rating prompt), which run under Google's control, not Whydi's.</li>
+    <li>No network requests of its own — the app functions entirely offline (Android backup, if you have it on, is run by Android)</li>
   </ul>
-
-  <h2>What Whydi reads from your device</h2>
-  <p>
-    To schedule reminders at the right moment, Whydi reads two settings from your device: your
-    <strong>time zone</strong> and your <strong>region</strong>. The time zone is what lets a deadline
-    stay at the wall-clock time you set it for after a daylight-saving change or after you travel.
-    The region is used to suggest the right public holidays and the right first day of the week.
-  </p>
-  <p>
-    Both are read from Android's own settings, on your device, at the moment they are needed. Neither
-    is transmitted anywhere, and neither is location data &mdash; Whydi does not request or hold any
-    location permission and cannot see where you are.
-  </p>
 
   <h2>Permissions Whydi requests, and why</h2>
   <ul>
-    <li><strong>Display over other apps</strong> &mdash; required for the overdue reminder to appear above whatever app you're using when a task deadline passes. Used only to draw this reminder; it does not read, record, or capture anything from other apps or from your screen.</li>
-    <li><strong>Post notifications</strong> &mdash; used to warn you before a deadline hits and to remind you of upcoming annual events.</li>
-    <li><strong>Alarms &amp; reminders (exact alarms)</strong> &mdash; required so deadline reminders and the overdue screen fire at the exact scheduled time, even if the app hasn't been opened recently.</li>
-    <li><strong>Run at startup</strong> &mdash; required to restore your scheduled reminders after the device restarts. Android discards all pending alarms on reboot, so without this a deadline set before a restart would never fire.</li>
-    <li><strong>Ignore battery optimizations</strong> &mdash; optional; without it, some phones' battery-saving features can prevent the overdue screen and reminders from firing reliably.</li>
-    <li><strong>Vibrate</strong> &mdash; used for the reminder alert.</li>
+    <li><strong>Display over other apps</strong> — required for the overdue reminder to appear above whatever app you're using when a task deadline passes. Used only to draw this reminder; it does not read, record, or capture anything from other apps or from your screen.</li>
+    <li><strong>Post notifications</strong> — used to warn you before a deadline hits and to remind you of upcoming annual events.</li>
+    <li><strong>Alarms &amp; reminders (exact alarms)</strong> — required so deadline reminders and the overdue screen fire at the exact scheduled time, even if the app hasn't been opened recently.</li>
+    <li><strong>Ignore battery optimizations</strong> — optional; without it, some phones' battery-saving features can prevent the overdue screen and reminders from firing reliably.</li>
   </ul>
-  <p>
-    None of these permissions are used to collect or transmit data &mdash; they exist solely to make
-    the app's reminder features work correctly on your device.
-  </p>
-
-  <div class="callout">
-    <strong>About the network permissions.</strong> If you inspect Whydi's permission list you will
-    also see <em>Internet</em> and <em>View network connections</em>, along with storage, wake-lock and
-    badge permissions. These are declared automatically by the standard app-development frameworks
-    Whydi is built on, not requested by Whydi itself, and Whydi's own code makes <strong>no network
-    requests of any kind</strong>. We would rather tell you they are there than have you find them and
-    wonder.
-  </div>
-
-  <h2 id="backups">Backups</h2>
-  <p>
-    Whydi uses Android's built-in backup so your tasks survive a new phone or a reinstall. If backup
-    is switched on for your device (Settings &rarr; Google &rarr; Backup on most phones), Android
-    periodically copies Whydi's task database to your own Google account. Android does the same when
-    you move to a new phone with its phone-to-phone transfer.
-  </p>
-  <ul>
-    <li>Only the task database is included &mdash; the data listed under "What data Whydi stores" above. Nothing else from your device is added by Whydi.</li>
-    <li>The copy is created, uploaded, stored and encrypted by Android and Google, on their schedule, under <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. Whydi does not send it anywhere itself, and we never receive it or have any way to access it.</li>
-    <li>Android restores it automatically when you install Whydi again while signed in to the same Google account. Whydi has no restore button of its own.</li>
-    <li>You control this entirely: turn Android backup off, or delete Whydi's backup from your Google account's backup settings, and no copy is kept.</li>
-  </ul>
-
-  <h2>Rating prompt</h2>
-  <p>
-    At most once per install &mdash; after you have completed a few tasks, or cleared everything due
-    in a day &mdash; Whydi may ask Google Play to show its standard "rate this app" dialog. Whydi works
-    this out on your device, from your own task history, and passes none of that history on.
-    Google Play decides whether the dialog actually appears. Any rating or review you leave goes to
-    Google Play under Google's own terms, and Whydi cannot see whether you rated it or what you wrote.
-  </p>
+  <p>None of these permissions are used to collect or transmit data — they exist solely to make the app's reminder features work correctly on your device.</p>
 
   <h2>Importing and exporting your data</h2>
   <p>
@@ -187,16 +139,8 @@
   </p>
   <ul>
     <li>When importing, Whydi reads only the single file you pick in Android's file chooser. It has no access to any other file on your device.</li>
-    <li>When exporting, Whydi hands the resulting file to Android's standard share sheet. Where it goes from there &mdash; saved locally, sent to another app, uploaded to a cloud drive &mdash; is entirely your choice, and anything you send it to has its own privacy policy.</li>
+    <li>When exporting, Whydi hands the resulting file to Android's standard share sheet. Where it goes from there — saved locally, sent to another app, uploaded to a cloud drive — is entirely your choice, and anything you send it to has its own privacy policy.</li>
   </ul>
-
-  <h2>Home screen widget</h2>
-  <p>
-    Whydi's optional home screen widget reads your tasks from the same local database and draws them
-    on your home screen. It performs no network access and sends nothing anywhere. Be aware that
-    anything shown on a widget is visible to anyone who can see your home screen, including on the
-    lock screen if your device is configured to show widgets there.
-  </p>
 
   <h2>Links and contacting support</h2>
   <p>
@@ -206,25 +150,24 @@
   </p>
   <p>
     "Contact support" opens your device's own email app with a new message addressed to us. Whydi
-    does not send anything by itself &mdash; nothing is transmitted unless you write the message and
-    send it yourself, and we then see only what you chose to write.
+    does not send anything by itself — nothing is transmitted unless you write the message and send
+    it yourself, and we then see only what you chose to write.
   </p>
 
   <h2>Data security and deletion</h2>
   <p>
     Your data is stored locally in the app's private storage area, protected by your device's own
-    security. Uninstalling Whydi, or clearing its app data from Android's App Info screen, deletes
-    everything the app has stored on the device. If Android backup is on, a copy may remain in your
-    Google account's backup (see <a href="#backups">Backups</a>). You can delete it there, and Google
-    also removes backups of apps you no longer use after a period it sets. Because no copy is ever
+    security. Uninstalling Whydi, or clearing its app data from Android's App Info screen,
+    permanently deletes everything the app has stored on the phone. A copy made by Android backup
+    stays in your Google account until you delete it there (see above). Because no copy is ever
     sent to us, there is nothing for us to delete on your behalf and no deletion request to make.
   </p>
 
   <h2>Children's privacy</h2>
   <p>
     Whydi is not directed at children and does not knowingly collect any information from anyone,
-    regardless of age &mdash; it does not collect information from anyone at all, since nothing is ever
-    sent to us.
+    regardless of age — it does not collect information from anyone at all, since nothing leaves
+    the device.
   </p>
 
   <h2>Changes to this policy</h2>
